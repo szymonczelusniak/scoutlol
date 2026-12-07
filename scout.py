@@ -6,7 +6,7 @@ from urllib.parse import quote
 import requests
 import os
 
-
+# from another file, to be repaired
 def load_api_key(env_path="api.env"):
     if os.path.exists(env_path):
         with open(env_path, "r", encoding="utf-8") as f:
@@ -26,25 +26,20 @@ def load_api_key(env_path="api.env"):
 
 # Lista przeciwników w formacie "Nick#TAG"
 PLAYERS = [
-    "ΩkrulspikeΩ#ΩPLΩ",
-    "CziczaczouMen#EUNE",
-    "xSampi#047",
-    "Armano#KRK",
+    "example",
 ]
 
-API_KEY = "RGAPI-7fcc6dce-a5b8-4c3b-95c6-660925b069a6"
+API_KEY = "example"
 print("Wysyłam klucz:", repr(API_KEY), "| długość:", len(API_KEY.strip()))
 
 
-# Region routingu: "europe" dla EUNE i EUW, "americas" dla NA, "asia" dla KR/JP
+# EUNE, EUW, NA, KR, JP
 ROUTING = "europe"
 
-# Początek sezonu (Rok, Miesiąc, Dzień) - pobierze gry od tej daty
+# take games from
 SEASON_START = int(datetime(2026, 1, 8).timestamp())
 
-# Maksymalna liczba gier do pobrania na jednego gracza
 MAX_GAMES_PER_PLAYER = 300
-# ================================================
 
 HEADERS = {"X-Riot-Token": API_KEY.strip()}
 
